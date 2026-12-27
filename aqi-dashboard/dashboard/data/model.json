@@ -1,0 +1,60 @@
+{
+ "model": "pgkan_gp",
+ "model_label": "PG-KAN-GP",
+ "run_type": "full",
+ "run_label": "",
+ "validation": "GroupKFold(6) leave-station-out, 10447 station-days",
+ "metrics": {
+  "R2": 0.481491336314006,
+  "RMSE": 26.15416061159559,
+  "MAE": 16.21086341335613,
+  "bias": -1.850543451512623,
+  "cat_acc": 0.5615009093519671
+ },
+ "all_models": {
+  "linreg": {
+   "R2": 0.28904302763111966,
+   "RMSE": 30.62558805829044,
+   "cat_acc": 0.5328802527041255
+  },
+  "rf": {
+   "R2": 0.44145014973920293,
+   "RMSE": 27.145243864639642,
+   "cat_acc": 0.5712644778405284
+  },
+  "lgbm": {
+   "R2": 0.40582442985510225,
+   "RMSE": 27.997559321621978,
+   "cat_acc": 0.5572891739255289
+  },
+  "kan_raw": {
+   "R2": 0.35097001333050915,
+   "RMSE": 29.26140391578031,
+   "cat_acc": 0.5423566574136116
+  },
+  "pgkan": {
+   "R2": 0.3998654302606347,
+   "RMSE": 28.13760313481282,
+   "cat_acc": 0.5465683928400498
+  },
+  "pgkan_gp": {
+   "R2": 0.481491336314006,
+   "RMSE": 26.15416061159559,
+   "cat_acc": 0.5615009093519671
+  },
+  "lgbm_gp": {
+   "R2": 0.5136264032950895,
+   "RMSE": 25.33073392609273,
+   "cat_acc": 0.5756676557863502
+  },
+  "pgkan_sym": {
+   "R2": 0.26518634909106586,
+   "RMSE": 31.13518034219171,
+   "cat_acc": 0.5337417440413516
+  }
+ },
+ "grid_available": true,
+ "note": "Held-out stations only. Station markers are measured values; model values are estimates.",
+ "source": "aqi-intern/reports/results/RESULTS.md",
+ "available": true
+}

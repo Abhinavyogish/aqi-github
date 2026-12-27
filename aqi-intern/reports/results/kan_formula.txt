@@ -1,0 +1,33 @@
+PG-KAN symbolic formula (all 23 stations, width {'width': 8, 'grid': 5, 'lamb': 0.001}, radius 10 km, gamma 0.2, seed 42)
+Output: z = standardised log1p(PM2.5); PM2.5 = expm1(z * 0.6297 + 3.6078)
+Library: ['x', 'x^2', 'exp', 'log', 'sqrt', 'tanh', 'sin']
+
+formula:
+-0.02068*aod - 0.01281*aod_nretr - 0.03046*aod_obs_flag - 0.04548*blh_day - 0.01327*blh_day_lag1 - 0.002431*f_rh + 0.004904*(-2.948*sp - 0.85)**2 + 0.0003034*(-8.715*t2m - 1.006)**2 - 0.06228*(-0.6109*aod_obs_flag - 0.2701*log_aod_dry + 0.7205*rh - 0.002168*(5.64 - 9.068*aod_nretr)**2 + 0.2694*sin(1.527*month_cos - 1.583) - 5.217*sin(0.3283*month_sin - 1.292) + 1.173*sin(1.147*t2m + 6.143) - 3.823)**2 - 0.02487*sin(1.359*aod_dry + 7.177) - 0.01082*sin(1.367*aod_dry + 7.787) + 0.03593*sin(2.134*aod_nretr + 7.333) + 0.02052*sin(1.656*aod_over_blh - 4.378) + 0.02436*sin(1.128*f_rh + 3.221) - 0.01969*sin(1.351*log_aod_dry_over_blh - 5.395) + 0.0112*sin(7.108*month_cos - 7.922) + 0.02116*sin(8.474*month_cos - 2.38) + 0.1266*sin(0.614*month_sin - 1.392) + 0.04667*sin(1.655*month_sin + 3.764) + 0.07263*sin(0.8673*t2m - 6.91) - 0.06941*sin(1.112*tp + 7.115) - 0.05991*sin(1.396*tp_lag1 + 3.593) + 0.07156*sin(1.351*wd_cos - 7.004) + 0.04371*sin(1.085*wd_sin - 9.729) + 0.3416*sin(0.2281*blh_day + 0.2102*blh_day_lag1 - 0.008103*(1.175 - 8.82*aod_nretr)**2 + 0.2652*sin(1.729*aod_dry + 2.379) + 0.6383*sin(7.884*month_cos - 6.101) - 2.299*sin(1.006*month_sin + 4.434) + 0.3251*sin(1.975*rh - 0.03188) - 0.835*sin(0.9241*t2m + 0.9991) - 0.63) - 4.184*sin(0.02163*log_aod_dry_over_blh - 0.0005619*(1.417 - 9.547*blh_day_lag1)**2 + 0.001612*(-9.706*t2m - 1.818)**2 + 0.07673*sin(2.408*log_aod_dry - 2.752) - 0.447*sin(0.8601*month_cos - 7.989) - 0.2303*sin(1.626*month_sin - 6.219) + 0.5941*sin(0.598*rh + 9.391) - 0.04273*sin(2.001*sp - 5.79) + 10.5) + 0.7757*sin(0.1845*aod_nretr - 0.0418*aod_obs_flag + 0.04033*blh_day - 0.2268*blh_day_lag1 + 0.01951*rh - 0.5114*sp - 0.01124*t2m + 0.002418*(0.1951 - 4.108*log_aod_dry_over_blh)**2 + 0.002905*(-6.0*wd_sin - 1.24)**2 + 0.639*sin(0.7876*aod + 1.815) + 0.08169*sin(1.571*dow - 9.795) + 0.02226*sin(2.158*f_rh - 9.996) + 1.185*sin(7.739*month_cos - 5.354) - 0.1406*sin(5.033*month_sin + 2.776) + 0.1654*sin(1.603*ws - 9.406) - 1.904 + 0.1555*exp(-4.204*tp_lag1) + 0.1446*exp(-2.069*tp)) - 3.272
+
+variables:
+  x_1 = standardised aod  (mean 1.685, sd 0.7939)
+  x_2 = standardised aod_obs_flag  (mean 0.3885, sd 0.4874)
+  x_3 = standardised aod_nretr  (mean 1.682, sd 2.519)
+  x_4 = standardised aod_std  (mean 0.04887, sd 0.09515)
+  x_5 = standardised f_rh  (mean 1.318, sd 0.1642)
+  x_6 = standardised aod_dry  (mean 1.268, sd 0.5668)
+  x_7 = standardised log_aod_dry  (mean 0.09006, sd 0.639)
+  x_8 = standardised rh  (mean 69.19, sd 16.91)
+  x_9 = standardised t2m  (mean 26.79, sd 6.087)
+  x_10 = standardised month_sin  (mean -0.01202, sd 0.7338)
+  x_11 = standardised month_cos  (mean -0.1879, sd 0.6528)
+  x_12 = standardised dow  (mean 3.049, sd 2.005)
+  x_13 = standardised aod_over_blh  (mean 1.819, sd 1.461)
+  x_14 = standardised log_aod_dry_over_blh  (mean 0.01565, sd 0.7644)
+  x_15 = standardised blh_day  (mean 1206, sd 585.2)
+  x_16 = standardised ws  (mean 2.436, sd 0.9125)
+  x_17 = standardised wd_sin  (mean -0.1202, sd 0.8506)
+  x_18 = standardised wd_cos  (mean 0.1349, sd 0.4939)
+  x_19 = standardised tp  (mean 3.272, sd 8.897)
+  x_20 = standardised sp  (mean 988.2, sd 8.403)
+  x_21 = standardised blh_day_lag1  (mean 1206, sd 585.2)
+  x_22 = standardised tp_lag1  (mean 3.262, sd 8.845)
+
+In-sample (all stations): spline R² 0.596, symbolic R² 0.364
+Held-out (outer CV, per-fold symbolic fits, same 10447 rows, folds [0, 1, 2, 3, 4, 5]): spline R² 0.400 vs symbolic R² 0.265; RMSE 28.14 vs 31.14 µg/m³

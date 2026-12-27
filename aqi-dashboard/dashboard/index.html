@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air Quality Estimation · Uttar Pradesh · Phase 2</title>
+<meta name="description" content="CPCB/UPPCB ground stations, ISRO INSAT-3DS AOD, the district monitoring gap and PG-KAN-GP PM2.5 estimates for Uttar Pradesh.">
+<link rel="stylesheet" href="vendor/fonts/inter.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <header class="hdr">
+    <div class="hdr-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30">
+        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".45"/>
+        <circle cx="16" cy="16" r="7"  fill="none" stroke="currentColor" stroke-width="1.1" opacity=".75"/>
+        <circle cx="16" cy="16" r="2.4" fill="currentColor"/>
+        <path d="M3 16h5M24 16h5M16 3v5M16 24v5" stroke="currentColor" stroke-width="1.1" opacity=".45"/>
+      </svg>
+    </div>
+    <div class="hdr-titles">
+      <h1>AI-Based Air Quality Estimation for Regions Without Ground Monitoring Stations</h1>
+      <p class="hdr-sub">Uttar Pradesh &middot; Mar 2025 – Sep 2026 &middot; ISRO satellite data</p>
+    </div>
+    <div class="hdr-right">
+      <div class="pill pill-phase">Phase&nbsp;2 &middot; Model estimates</div>
+      <div class="hdr-note" id="hdrNote">Stations: measured &middot; model: see performance card</div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ── map ─────────────────────────────────────────────────────── -->
+    <section class="panel map-panel">
+      <div id="map" role="application" aria-label="Map of Uttar Pradesh air-quality monitoring stations"></div>
+
+      <div class="map-ui map-ui-tr">
+        <div class="layers" id="layers">
+          <div class="layers-hd">Layers</div>
+
+          <label class="lyr" for="lyrStations">
+            <input type="checkbox" id="lyrStations" checked>
+            <span class="lyr-tx">
+              <span class="lyr-nm">Monitoring stations</span>
+              <span class="lyr-sub">23 study stations &middot; daily PM<sub>2.5</sub></span>
+            </span>
+          </label>
+
+          <label class="lyr" for="lyrInventory">
+            <input type="checkbox" id="lyrInventory">
+            <span class="lyr-tx">
+              <span class="lyr-nm">Full CAAQMS inventory</span>
+              <span class="lyr-sub">all 73 stations in Uttar Pradesh</span>
+            </span>
+          </label>
+
+          <label class="lyr" for="lyrGap">
+            <input type="checkbox" id="lyrGap">
+            <span class="lyr-tx">
+              <span class="lyr-nm">Districts with no station</span>
+              <span class="lyr-sub"><b id="lyrGapN">54</b> of 75 districts</span>
+            </span>
+          </label>
+
+          <label class="lyr" for="lyrAod">
+            <input type="checkbox" id="lyrAod">
+            <span class="lyr-tx">
+              <span class="lyr-nm">Satellite AOD</span>
+              <span class="lyr-sub" id="lyrAodSub">INSAT-3DS &middot; follows the selected day</span>
+            </span>
+          </label>
+
+          <label class="lyr lyr-sep" for="lyrTiles">
+            <input type="checkbox" id="lyrTiles">
+            <span class="lyr-tx">
+              <span class="lyr-nm">Street basemap</span>
+              <span class="lyr-sub">online raster tiles &middot; off by default</span>
+            </span>
+          </label>
+
+          <div class="lyr lyr-off" id="lyrModelWrap"
+               title="Grid PM2.5 estimates need ERA5 meteorology for every grid cell; enabled when data/model_index.json exists.">
+            <input type="checkbox" id="lyrModel" disabled aria-disabled="true">
+            <span class="lyr-tx">
+              <span class="lyr-nm">Model estimates <span class="tag" id="lyrModelTag">PG-KAN-GP</span></span>
+              <span class="lyr-sub" id="lyrModelSub">not available &mdash; grid estimates need ERA5</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-ui map-ui-bl">
+        <div class="legend" id="legPm">
+          <div class="leg-hd">PM<sub>2.5</sub> &mdash; CPCB category <span class="leg-unit">µg/m³, 24&nbsp;h</span></div>
+          <div class="leg-rows" id="legPmRows"></div>
+          <div class="leg-foot"><span class="swatch-ring"></span> no data on the selected day</div>
+        </div>
+
+        <div class="legend" id="legGap" hidden>
+          <div class="leg-hd">Monitoring coverage</div>
+          <div class="leg-rows">
+            <div class="leg-row"><span class="swatch swatch-gap"></span><span>District with no station</span><span class="rng" id="legGapN">54</span></div>
+            <div class="leg-row"><span class="swatch swatch-has"></span><span>District with ≥ 1 station</span><span class="rng" id="legHasN">21</span></div>
+          </div>
+          <div class="leg-foot">Point-in-polygon over all 73 UP CAAQMS stations</div>
+        </div>
+
+        <div class="legend" id="legAod" hidden>
+          <div class="leg-hd">Aerosol optical depth <span class="leg-unit">unitless</span></div>
+          <div class="leg-ramp" id="legAodRamp"></div>
+          <div class="leg-scale"><span>0</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1.0</span></div>
+          <div class="leg-rows" style="margin-top:6px">
+            <div class="leg-row"><span class="swatch swatch-nodata"></span><span>No retrieval (fill −999)</span></div>
+          </div>
+          <div class="leg-foot" id="legAodFoot">ISRO INSAT-3DS &middot; 3SIMG_L2G_AOD &middot; sample day</div>
+        </div>
+      </div>
+
+      <div class="map-ui map-ui-tl">
+        <div class="basemap-badge" id="basemapBadge" hidden></div>
+      </div>
+    </section>
+
+    <!-- ── side panel ───────────────────────────────────────────────── -->
+    <aside class="side" id="side">
+
+      <div class="side-hd">
+        <span class="eyebrow">Selected day</span>
+        <span class="side-hd-date" id="sideDate">—</span>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-lab">Stations reporting</div>
+          <div class="kpi-val"><span id="kReport">—</span><span class="kpi-of" id="kReportOf"></span></div>
+          <div class="kpi-sub" id="kReportSub">&nbsp;</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lab">Network mean PM<sub>2.5</sub></div>
+          <div class="kpi-val"><span id="kMean">—</span><span class="kpi-u">µg/m³</span></div>
+          <div class="kpi-sub"><span class="chip" id="kMeanChip">—</span></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lab">Poor or worse</div>
+          <div class="kpi-val"><span id="kPoor">—</span><span class="kpi-of" id="kPoorOf"></span></div>
+          <div class="kpi-sub">PM<sub>2.5</sub> above 90 µg/m³</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lab">Worst station</div>
+          <div class="kpi-val kpi-val-sm" id="kWorst">—</div>
+          <div class="kpi-sub kpi-sub-row">
+            <span class="dot" id="kWorstDot"></span><span id="kWorstTxt">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fixed-stats">
+        <div class="fx"><span class="fx-n" id="fxStations">—</span><span class="fx-l">study stations</span></div>
+        <div class="fx"><span class="fx-n" id="fxDays">—</span><span class="fx-l">station-days</span></div>
+        <div class="fx"><span class="fx-n" id="fxCov">—</span><span class="fx-l">mean coverage</span></div>
+      </div>
+
+      <section class="panel gap-panel">
+        <div class="panel-hd">
+          <span>The coverage gap</span>
+          <button class="ghost-btn" id="gapToggleLayer" type="button">Show on map</button>
+        </div>
+        <div class="gap-head">
+          <div class="gap-big"><span id="gapN">—</span><span class="gap-of">of <span id="gapTot">—</span></span></div>
+          <div class="gap-cap">Uttar Pradesh districts have <b>no air-quality monitoring station</b>, across the full
+            <span class="nowrap" id="gapInvN">73-station</span> CAAQMS inventory.</div>
+        </div>
+        <div class="waffle" id="waffle" aria-hidden="true"></div>
+        <div class="gap-foot">
+          <span class="wkey"><i class="wk wk-has"></i>has a station</span>
+          <span class="wkey"><i class="wk wk-non"></i>none</span>
+          <button class="ghost-btn" id="gapListBtn" type="button" aria-expanded="false">List districts</button>
+        </div>
+        <div class="gap-list" id="gapList" hidden></div>
+      </section>
+
+      <section class="panel model-panel" id="modelPanel" hidden>
+        <div class="panel-hd"><span>Model performance</span><span class="model-run" id="modelRun"></span></div>
+        <div class="model-sub" id="modelSub"></div>
+        <div class="model-grid" id="modelGrid"></div>
+        <div class="model-foot" id="modelFoot"></div>
+      </section>
+
+      <section class="panel chart-panel" id="pmPanel">
+        <div class="panel-hd">
+          <span id="chartTitle">All 23 stations &mdash; daily mean PM<sub>2.5</sub></span>
+          <button class="ghost-btn" id="clearSel" type="button" hidden>Clear selection</button>
+        </div>
+        <div class="panel-sub" id="chartSub">Mean of the stations reporting each day. Click a station on the map for its own record.</div>
+        <div class="chart-box"><canvas id="pmChart"></canvas></div>
+      </section>
+
+      <section class="panel chart-panel chart-panel-sm">
+        <div class="panel-hd"><span id="chart2Title">PM<sub>10</sub></span></div>
+        <div class="chart-box chart-box-sm"><canvas id="pm10Chart"></canvas></div>
+      </section>
+
+    </aside>
+  </main>
+
+  <!-- ── time controls ──────────────────────────────────────────────── -->
+  <footer class="timebar">
+    <button class="play" id="play" type="button" aria-label="Play through the study period">
+      <svg class="ic-play" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 2.6 13 8l-9 5.4z" fill="currentColor"/></svg>
+      <svg class="ic-pause" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>
+    </button>
+
+    <div class="step-pair">
+      <button class="step" id="prevDay" type="button" aria-label="Previous day">&#8249;</button>
+      <button class="step" id="nextDay" type="button" aria-label="Next day">&#8250;</button>
+    </div>
+
+    <div class="date-block">
+      <div class="date-main" id="dateMain">—</div>
+      <div class="date-sub" id="dateSub">—</div>
+    </div>
+
+    <div class="slider-wrap">
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
+      <input type="range" id="slider" min="0" max="0" value="0" step="1" aria-label="Date">
+      <div class="avail" id="avail" aria-hidden="true"><canvas id="availCv"></canvas></div>
+      <div class="slider-ends">
+        <span id="sEnd0">—</span>
+        <span class="avail-lab" id="availLab">—</span>
+        <span id="sEnd1">—</span>
+      </div>
+    </div>
+
+    <div class="speed">
+      <span class="speed-lab">Speed</span>
+      <div class="seg" id="speed" role="group" aria-label="Playback speed">
+        <button type="button" data-dps="4">1×</button>
+        <button type="button" data-dps="8" class="on">2×</button>
+        <button type="button" data-dps="16">4×</button>
+        <button type="button" data-dps="32">8×</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="credits">
+    <span>Data: CPCB/UPPCB CAAQMS via OpenAQ &middot; ISRO MOSDAC INSAT-3DS &middot; ERA5 (Open-Meteo archive) &middot; Model: PG-KAN-GP</span>
+    <span class="credits-r">Boundaries: geoBoundaries IND ADM1/ADM2 (CC&nbsp;BY&nbsp;4.0) &middot; built offline from <code>input/</code></span>
+  </div>
+
+  <div class="boot" id="boot"><div class="boot-in">Loading data…</div></div>
+</div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/chartjs/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

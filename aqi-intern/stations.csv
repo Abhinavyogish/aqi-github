@@ -1,0 +1,24 @@
+location_id,station_name,city,region,lat,lon,pm25_sensor_id,pm10_sensor_id,n_days_total,pct_coverage
+234568,"FTI Kidwai Nagar, Kanpur - UPPCB",Kanpur,central,26.428282,80.327067,12236815,1349384,566,97.8
+229252,"NSI Kalyanpur, Kanpur - UPPCB",Kanpur,central,26.509953999999997,80.249612,12236693,12236692,565,97.6
+7140,"Gomti Nagar, Lucknow - UPPCB",Lucknow,central,26.86812,81.005119,36687,1348528,568,98.1
+227386,"B R Ambedkar University, Lucknow - UPPCB",Lucknow,central,26.766433000000003,80.927299,1311823,1311815,566,97.8
+228840,"Madan Mohan Malaviya University of Technology, Gorakhpur - UPPCB",Gorakhpur,east,26.730136,83.433859,12236684,12236683,544,94.0
+233416,"Nagar Nigam, Prayagraj - UPPCB",Prayagraj,east,25.44919916,81.82735986,1342942,1342945,568,98.1
+227384,"Jhunsi, Prayagraj - UPPCB",Prayagraj,east,25.425601999999998,81.917152,12243939,12243938,566,97.8
+228403,"Bhelupur, Varanasi - UPPCB",Varanasi,east,25.301778,82.996789,12236675,1316348,568,98.1
+5590,"Ardhali Bazar, Varanasi - UPPCB",Varanasi,east,25.3505986,82.9083074,12235487,12235486,567,97.9
+6985,"Yamunapuram, Bulandshahr - UPPCB",Bulandshahr,ncr,28.406963,77.849831,12235205,12235204,568,98.1
+5665,"Vasundhara, Ghaziabad - UPPCB",Ghaziabad,ncr,28.6603346,77.3572563,15239,12235159,567,97.9
+6986,"Knowledge Park - V, Greater Noida - UPPCB",Greater Noida,ncr,28.557054,77.453663,20242,20241,568,98.1
+346439,"Kalindi Kunj, Khurja - UPPCB",Khurja,ncr,28.234892699999996,77.8683002,12237152,12237151,567,97.9
+7720,"Pallavpuram Phase 2, Meerut - UPPCB",Meerut,ncr,29.06351,77.709723,25460,25459,567,97.9
+6923,"New Mandi, Muzaffarnagar - UPPCB",Muzaffarnagar,ncr,29.4723508,77.7194031,19881,19877,567,97.9
+358467,"Civil Lines, Bareilly - UPPCB",Bareilly,north,28.359581,79.414455,12237325,12237324,562,97.1
+270697,"Employment Office, Moradabad - UPPCB",Moradabad,north,28.885279999999998,78.7388,1561913,12241401,566,97.8
+270771,"Buddhi Vihar, Moradabad - UPPCB",Moradabad,north,28.835259999999998,78.7446,12236981,12236980,566,97.8
+278671,"Shivaji Nagar, Jhansi - UPPCB",Jhansi,south,25.4547,78.6039,12237017,12237016,566,97.8
+227535,"Manoharpur, Agra - UPPCB",Agra,west,27.237109999999998,78.01935999999999,1312465,1312458,567,97.9
+227931,"Sector-3B Avas Vikas Colony, Agra - UPPCB",Agra,west,27.19412,77.96236999999999,1314234,12236656,567,97.9
+229729,"Nagla Bhau, Firozabad - UPPCB",Firozabad,west,27.168896999999998,78.37696,12236735,1323084,558,96.4
+233414,"Omex Eternity, Vrindavan - UPPCB",Vrindavan,west,27.571409000000003,77.655757,1342941,1342939,562,97.1

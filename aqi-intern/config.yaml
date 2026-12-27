@@ -1,0 +1,53 @@
+seed: 42
+study_start: 2025-03-01
+study_end: 2026-09-30
+tz: Asia/Kolkata
+bbox: {lat_min: 23.8, lat_max: 30.5, lon_min: 77.0, lon_max: 84.7}   # Uttar Pradesh + margin
+cpcb:
+  min_hours_per_day: 18
+  pm25_valid_range: [0.1, 999]
+  drop_if_pm25_gt_pm10: true
+  min_station_valid_day_frac: 0.5
+  drop_stations: []
+  trim_before: {358467: "2026-03-15"}   # Bareilly Civil Lines: readings 3-30% of other UP stations (PM10 ~5 ug/m3 in monsoon) until mid-Mar 2026 sensor change
+insat:
+  archive_dir: ../Oct26_192770
+  aod_valid_range: [0.0, 5.0]
+  daytime_window_ist: ["10:30", "15:00"]
+  min_retrievals_per_day: 1
+  radius_km: [10, 25, 50]
+  min_pixels_in_radius: 1
+  crop_margin_deg: 0.5
+  cap_value: 0.90
+  cap_tol: 0.005
+  saturation_sample_files: 300
+era5:
+  dataset: reanalysis-era5-single-levels
+  area: [31, 76.5, 23.5, 85]     # N, W, S, E
+  months_start: 2025-02
+  months_end: 2026-09
+  variables: [boundary_layer_height, 2m_temperature, 2m_dewpoint_temperature,
+              10m_u_component_of_wind, 10m_v_component_of_wind,
+              surface_pressure, total_precipitation]
+  sat_window_ist: ["10:30", "15:00"]
+features:
+  gamma_grid: [0.2, 0.4, 0.6, 0.8, 1.0]
+  gamma_default: 0.5
+  rh_cap: 95
+cv:
+  outer_scheme: GroupKFold6
+  outer_splits: 6
+  inner_splits: 4
+  temporal_split_date: 2026-04-01
+stage1:
+  mask_frac: 0.10
+  tile_deg: 1.0
+kan:
+  widths: [4, 8, 16]
+  grids: [3, 5, 10]
+  lambdas: [0.0, 0.001]
+  steps: 200
+gp:
+  utm_epsg: 32644
+cpcb_bands: [30, 60, 90, 120, 250]
+monsoon_months: [6, 7, 8, 9]
