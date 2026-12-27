@@ -914,6 +914,13 @@ def main():
     with open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8") as fh:
         json.dump(meta, fh, separators=(",", ":"))
 
+    # The packed image files would now be older than the PNGs just written, and
+    # the app prefers them, so drop them: it then reads the PNGs directly.
+    for name in ("aod_images.json", "model_images.json"):
+        packed = os.path.join(OUT, name)
+        if os.path.exists(packed):
+            os.remove(packed)
+
     # -- report ------------------------------------------------------------
     log("")
     log("=" * 68)

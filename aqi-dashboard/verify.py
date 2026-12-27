@@ -137,7 +137,7 @@ def check_aod(page, label, iso, expect):
     tag = "%s aod %s" % (label, iso)
     want_src = "aod/" + iso + ".png"
     if expect:
-        if not st["src"] or not st["src"].endswith(want_src):
+        if not st["src"] or not (st["src"].endswith(want_src) or st["src"].startswith("data:image/png")):
             problems.append("[%s] raster is %r, expected one ending %r"
                             % (tag, st["src"], want_src))
         if "% of UP retrieved" not in st["legend"]:
@@ -244,7 +244,7 @@ def run(pw, label, w, h, offline=False):
         set_date(page, "2025-12-14")
         page.wait_for_timeout(900)
         on = page.evaluate("""() => { const im = document.querySelector('img.model-raster');
-                                      return !!(im && im.complete && im.naturalWidth > 1 && im.src.indexOf('2025-12-14') > 0); }""")
+                                      return !!(im && im.complete && im.naturalWidth > 1 && (im.src.indexOf('2025-12-14') > 0 || im.src.indexOf('data:image/png') === 0)); }""")
         if not on:
             problems.append("[%s] model layer: raster for 2025-12-14 not shown" % label)
         shot(page, "%s%s-4c-model" % (pre, label))

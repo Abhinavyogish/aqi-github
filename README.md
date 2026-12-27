@@ -55,6 +55,7 @@ LightGBM-GP is slightly more accurate. PG-KAN-GP is used because its learned rel
 | `aqi-dashboard/dashboard/` | The web app and its prepared data |
 | `aqi-dashboard/build_data.py` | Builds the dashboard data |
 | `aqi-intern/src/` | Data processing and models |
+| `aqi-intern/data/` | Processed station, satellite and weather data |
 | `aqi-intern/tools/` | Station data download and selection |
 | `aqi-intern/reports/` | Scores and figures |
 
@@ -71,9 +72,10 @@ python -m venv .venv
 .venv\Scripts\python.exe src\export_dashboard.py
 ```
 
+- The published grid estimates are in `data/processed/grid_predictions_published/`.
 - `predict_grid.py` is run separately because `run_all.py` skips it when the raw Copernicus files are absent.
 - TabPFN needs a login. If it fails, the run logs the error and carries on. It was not part of the published results.
-- The raw INSAT-3DS files (about 1 GB) are not included. They are only needed for `insat_daily.py`, `insat_audit.py` and `build_data.py`. Don't run `build_data.py` without them, because it can remove the satellite images already in the dashboard.
+- The raw INSAT-3DS files (about 1 GB) are not included. They are only needed for `insat_daily.py`, `insat_audit.py` and `build_data.py`. Don't run `build_data.py` without them, because it replaces the satellite images already in the dashboard.
 
 ## Data sources
 

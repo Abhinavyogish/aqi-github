@@ -1,0 +1,2 @@
+scheme,fold,n_train,n_test,test_stations,radius_km,gamma,inner_rmse_log_r10,inner_rmse_log_r25,inner_rmse_log_r50
+temporal,0,7063,3384,all,10,0.2,0.4801,0.4855,0.486

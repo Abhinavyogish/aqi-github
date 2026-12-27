@@ -67,6 +67,12 @@
 
   // ── boot ───────────────────────────────────────────────────────────────
 
+  // Daily map images are packed into data/aod_images.json and data/model_images.json
+  // (date -> base64 PNG). A day missing there falls back to its own PNG file.
+  function packed(images, iso) {
+    return images[iso] ? 'data:image/png;base64,' + images[iso] : null;
+  }
+
   function load(url, asJson) {
     return fetch(url, { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error(url + ' -> HTTP ' + r.status);
@@ -85,9 +91,12 @@
     load('data/aod.json'),
     load('data/aod_index.json'),
     load('data/model.json').catch(function () { return { available: false }; }),
-    load('data/model_index.json').catch(function () { return null; })
+    load('data/model_index.json').catch(function () { return null; }),
+    load('data/aod_images.json').catch(function () { return {}; }),
+    load('data/model_images.json').catch(function () { return {}; })
   ]).then(function (res) {
     D.model = res[9]; D.modelIndex = res[10];
+    D.aodImages = res[11]; D.modelImages = res[12];
     D.meta = res[0]; D.stations = res[1]; D.inventory = res[2];
     D.daily = res[3]; D.districts = res[4]; D.state = res[5];
     D.context = res[6]; D.aod = res[7]; D.aodIndex = res[8];
@@ -139,7 +148,7 @@
     if (!modelOn || !layers.model) return;
     var iso = D.meta.dates[idx], st = D.modelIndex.stats[iso];
     if (!st) { if (map.hasLayer(layers.model)) map.removeLayer(layers.model); modelShown = null; return; }
-    if (modelShown !== iso) { layers.model.setUrl(D.modelIndex.dir + iso + '.png'); modelShown = iso; }
+    if (modelShown !== iso) { layers.model.setUrl(packed(D.modelImages, iso) || D.modelIndex.dir + iso + '.png'); modelShown = iso; }
     if (!map.hasLayer(layers.model)) layers.model.addTo(map);
     $('lyrModelSub').textContent = 'mean ' + st.mean + ' µg/m³ · ' + st.pct_poor_or_worse + '% of cells Poor or worse';
   }
@@ -911,7 +920,7 @@
 
   function aodUrl(iso) {
     var day = D.aodDays[iso];
-    return day ? D.aodIndex.dir + day.png : null;
+    return day ? packed(D.aodImages, iso) || D.aodIndex.dir + day.png : null;
   }
 
   // nothing on screen, and nothing claimed: the only safe state for a day

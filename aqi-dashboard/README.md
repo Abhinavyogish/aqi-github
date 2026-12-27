@@ -22,4 +22,6 @@ Station markers are measured values. The grid layer is a model estimate, scored 
 
 **Controls:** Space plays or pauses, the arrow keys step a day, and Shift + arrow steps a week. Click a station for its own record.
 
+The daily map images are packed into `dashboard/data/aod_images.json` and `model_images.json`.
+
 `build_data.py` rebuilds `dashboard/data/`. It needs the raw INSAT files, the model export from `../aqi-intern` and the boundaries downloaded by `fetch_geo.py`. `verify.py` takes screenshots with Playwright and checks the page for errors.
