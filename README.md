@@ -58,13 +58,22 @@ LightGBM-GP is slightly more accurate. PG-KAN-GP is used because its learned rel
 | `aqi-intern/tools/` | Station data download and selection |
 | `aqi-intern/reports/` | Scores and figures |
 
-## Rebuilding from raw data
+## Re-run the models
 
-The raw satellite and weather files are not in this repository, so the model pipeline does not run from a fresh clone. You would need INSAT-3DS `3SIMG_L2G_AOD` files from MOSDAC and station data from OpenAQ.
+The processed data is included, so no API keys are needed. Use Python 3.14 on Windows. The KAN models are slow without an NVIDIA GPU: they took hours even on an RTX 5080.
 
-ERA5 weather for the published results came from `src/era5_openmeteo.py`. `run_all.py` uses the Copernicus download instead and includes TabPFN, which needs a login and was not part of the results. To reproduce the published run, run the scripts individually.
+```powershell
+cd aqi-intern
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
+.venv\Scripts\python.exe run_all.py --from stage1
+.venv\Scripts\python.exe src\predict_grid.py
+.venv\Scripts\python.exe src\export_dashboard.py
+```
 
-`requirements.txt` lists the exact package versions (Python 3.14).
+- `predict_grid.py` is run separately because `run_all.py` skips it when the raw Copernicus files are absent.
+- TabPFN needs a login. If it fails, the run logs the error and carries on. It was not part of the published results.
+- The raw INSAT-3DS files (about 1 GB) are not included. They are only needed for `insat_daily.py`, `insat_audit.py` and `build_data.py`. Don't run `build_data.py` without them, because it can remove the satellite images already in the dashboard.
 
 ## Data sources
 
